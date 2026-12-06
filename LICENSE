@@ -1,0 +1,67 @@
+# Magang Hub Scraper API — Attribution and Restricted Use License
+
+Copyright (c) 2026, the contributors to the Magang Hub Scraper API repository.
+All rights reserved.
+
+## 1. Scope and acceptance
+
+This license governs the source code, API, documentation, and data or results
+made available by this repository (collectively, the "Service"). By copying,
+deploying, calling, or using the Service or its output, you accept these terms.
+No permission is granted except as expressly stated below.
+
+## 2. Mandatory attribution
+
+Every person or organization that uses, republishes, displays, distributes,
+stores, analyzes, or builds a product, service, dataset, publication, or model
+using output from the API **must** clearly and prominently state the following
+attribution wherever the output is made available:
+
+> Source data: Magang Hub Scraper API — https://github.com/nandasafiqalfiansyah/maganghub-api
+
+The attribution must be visible to the end user, placed near the relevant data
+or in an equally prominent credits/source section, and included in API
+documentation, public datasets, exports, publications, and derivative
+products. It must be a working link when the medium supports hyperlinks.
+
+Attribution may not be hidden in source code, metadata only, terms that are not
+reasonably visible, or an inaccessible page. You may add your own attribution,
+but may not remove, obscure, weaken, or replace the required attribution.
+
+## 3. Restrictions
+
+You may not:
+
+- represent the API output as originating solely from you or another source;
+- remove or alter source, attribution, copyright, license, or provenance
+  information;
+- use the Service or its output in a manner that violates applicable law or
+  infringes third-party rights; or
+- sublicense, sell, transfer, or provide the Service or its output under terms
+  that waive, contradict, or prevent compliance with this license.
+
+## 4. Third-party sources
+
+The Service may retrieve information from third-party websites or services.
+This license does not grant rights in those third-party materials. You are
+responsible for complying with the terms, policies, and applicable rights of
+each underlying source.
+
+## 5. Termination
+
+Any permission granted by this license terminates automatically and immediately
+upon a breach, including a failure to provide the required attribution. Upon
+termination, you must stop using, distributing, and making available the
+Service and its output, except to the extent required by law.
+
+## 6. No warranty and limitation of liability
+
+THE SERVICE AND ITS OUTPUT ARE PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT
+WARRANTIES OF ANY KIND. TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE COPYRIGHT
+HOLDERS AND CONTRIBUTORS SHALL NOT BE LIABLE FOR ANY CLAIM, LOSS, OR DAMAGE
+ARISING FROM OR RELATING TO THE SERVICE OR ITS OUTPUT.
+
+## 7. Reservation of rights
+
+All rights not expressly granted are reserved. This is a proprietary,
+attribution-required license; it is not an open-source license.

@@ -2,6 +2,20 @@
 
 API NestJS untuk scraping lowongan magang, list perusahaan, dan tracking filter lowongan berdasarkan email.
 
+## Lisensi dan atribusi wajib
+
+Proyek ini menggunakan lisensi proprietari yang ketat; baca [LICENSE](LICENSE).
+Setiap pihak yang memakai output API ini—termasuk untuk website, aplikasi,
+dataset, laporan, ekspor, maupun produk turunan—**wajib** mencantumkan sumber
+data berikut secara jelas dan mudah dilihat oleh pengguna akhir:
+
+> Source data: Magang Hub Scraper API — https://github.com/nandasafiqalfiansyah/maganghub-api
+
+Untuk media yang mendukung tautan, URL tersebut wajib berupa tautan aktif.
+Menghapus, menyembunyikan, atau mengganti atribusi ini merupakan pelanggaran
+lisensi dan otomatis mengakhiri izin penggunaan. Data yang dikumpulkan juga
+dapat tunduk pada ketentuan situs sumber pihak ketiga.
+
 ## Menjalankan project
 
 ```bash
