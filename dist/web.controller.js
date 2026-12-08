@@ -34,6 +34,14 @@ let WebController = class WebController {
         inset: 0;
         z-index: 0;
       }
+      .ambient-background {
+        position: fixed;
+        inset: -20%;
+        z-index: 0;
+        pointer-events: none;
+        background: radial-gradient(ellipse at 25% 30%, rgba(37,99,235,.13), transparent 42%), radial-gradient(ellipse at 75% 70%, rgba(99,102,241,.12), transparent 40%);
+        animation: ambientDrift 18s ease-in-out infinite alternate;
+      }
       /* CSS 3D floating orbs — always visible fallback */
       .orb {
         position: fixed;
@@ -234,6 +242,20 @@ let WebController = class WebController {
         text-transform: uppercase;
         margin-bottom: 16px;
       }
+      .source-note { color: #cbd5e1; line-height: 1.7; font-size: 14px; border-color: rgba(99,102,241,.3); }
+      .source-heading { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+      .source-icon { display: grid; place-items: center; flex-shrink: 0; width: 42px; height: 42px; border-radius: 12px; background: rgba(99,102,241,.16); color: #a5b4fc; font-size: 20px; animation: sourceGlow 3s ease-in-out infinite; }
+      .source-heading .section-title { margin-bottom: 3px; color: #a5b4fc; }
+      .source-heading h3 { color: #f1f5f9; font-size: 19px; line-height: 1.4; }
+      .source-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+      .source-detail { padding: 15px; border-radius: 12px; background: rgba(30,41,59,.55); border: 1px solid rgba(148,163,184,.1); animation: fadeUp .6s ease both; transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+      .source-detail:nth-child(2) { animation-delay: .12s; }
+      .source-detail:nth-child(3) { animation-delay: .24s; }
+      .source-detail:hover, .source-detail:focus-within { transform: translateY(-4px); border-color: rgba(129,140,248,.45); background: rgba(30,41,59,.85); }
+      .source-detail h4 { color: #e2e8f0; font-size: 14px; margin-bottom: 5px; }
+      .source-detail p { color: #aab8cc; }
+      .source-note a { color: #93c5fd; text-underline-offset: 3px; }
+      .source-footer { margin-top: 15px; color: #94a3b8; font-size: 13px; }
 
       /* ── FEATURE GRID ── */
       .feature-grid {
@@ -336,6 +358,17 @@ let WebController = class WebController {
         70% { box-shadow: 0 0 0 12px rgba(34,197,94,0); }
         100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
       }
+      @keyframes sourceGlow {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(129,140,248,0); }
+        50% { box-shadow: 0 0 22px 3px rgba(129,140,248,.25); }
+      }
+      @keyframes ambientDrift {
+        from { transform: translate3d(-3%, -2%, 0) scale(1); }
+        to { transform: translate3d(3%, 2%, 0) scale(1.08); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      }
       @keyframes pulse-glow {
         0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
         50% { box-shadow: 0 0 16px 2px rgba(34,197,94,.25); }
@@ -370,6 +403,7 @@ let WebController = class WebController {
   </head>
   <body>
     <canvas id="three-canvas"></canvas>
+    <div class="ambient-background" aria-hidden="true"></div>
     <div class="orb orb1"></div>
     <div class="orb orb2"></div>
     <div class="orb orb3"></div>
@@ -405,7 +439,7 @@ let WebController = class WebController {
 
         <div class="stats-strip">
           <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Endpoints</div></div>
-          <div class="stat"><div class="stat-num">4</div><div class="stat-label">Sumber Data</div></div>
+          <div class="stat"><div class="stat-num">4</div><div class="stat-label">Jenis Data</div></div>
           <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Real-time</div></div>
         </div>
       </section>
@@ -487,6 +521,18 @@ let WebController = class WebController {
             </tbody>
           </table>
         </div>
+        <section class="card source-note" aria-labelledby="source-title">
+          <div class="source-heading">
+            <span class="source-icon" aria-hidden="true">✦</span>
+            <div><h2 class="section-title" id="source-title">Transparansi data</h2><h3>Kenali sumber dan tujuan proyek ini</h3></div>
+          </div>
+          <div class="source-grid">
+            <div class="source-detail"><h4>Sumber informasi</h4><p>Data lowongan, perusahaan, dan wilayah diambil secara otomatis dari <a href="https://maganghub.kemnaker.go.id" target="_blank" rel="noopener noreferrer">MagangHub Kemnaker ↗</a> dan API Kemnaker. Sumber dapat berubah sesuai konfigurasi server.</p></div>
+            <div class="source-detail"><h4>Mengapa proyek ini dibuat?</h4><p>Proyek ini membantu pengguna mencari dan memantau informasi magang melalui API yang mudah digunakan.</p></div>
+            <div class="source-detail"><h4>Proyek independen</h4><p>Ini bukan layanan resmi dan tidak menyatakan afiliasi atau dukungan Kemnaker. Hak atas data, konten, dan merek tetap milik pemiliknya.</p></div>
+          </div>
+          <p class="source-footer">Informasi dapat berubah atau tidak lengkap. Periksa detail dan daftar melalui situs sumber. Penggunaan data harus mengikuti ketentuan sumber dan peraturan yang berlaku.</p>
+        </section>
       </div>
     </div>
 
@@ -616,7 +662,11 @@ let WebController = class WebController {
 
         renderer.render(scene, camera);
       }
-      animate();
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        renderer.render(scene, camera);
+      } else {
+        animate();
+      }
       } catch (e) { console.error('Three.js initialization failed:', e); /* CSS fallback active */ }
 
       /* ── API TEST PANEL ── */
@@ -644,7 +694,7 @@ let WebController = class WebController {
       }
 
       function escapeHtml(v) {
-        return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;');
+        return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
       }
 
       function renderTableRows(list) {

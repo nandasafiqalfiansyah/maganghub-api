@@ -21,23 +21,26 @@ let ScraperController = class ScraperController {
     constructor(scraperService) {
         this.scraperService = scraperService;
     }
-    async getInternships(keyword, company, limit) {
+    async getInternships(keyword, company, limit, page) {
         return this.scraperService.scrapeInternships({
             keyword,
             company,
             limit: limit ? Number(limit) : undefined,
+            page: page ? Number(page) : undefined,
         });
     }
-    async getCompanies(order_direction, page, limit, per_page) {
+    async getCompanies(keyword, order_direction, page, limit, per_page) {
         return this.scraperService.scrapeCompanies({
+            keyword,
             order_direction,
             page,
             limit,
             per_page,
         });
     }
-    async getProvinces(order_by, order_direction, page, limit, per_page) {
+    async getProvinces(keyword, order_by, order_direction, page, limit, per_page) {
         return this.scraperService.scrapeProvinces({
+            keyword,
             order_by,
             order_direction,
             page,
@@ -45,8 +48,9 @@ let ScraperController = class ScraperController {
             per_page,
         });
     }
-    async getCities(order_by, order_direction, page, limit, per_page) {
+    async getCities(keyword, order_by, order_direction, page, limit, per_page) {
         return this.scraperService.scrapeCities({
+            keyword,
             order_by,
             order_direction,
             page,
@@ -61,33 +65,38 @@ __decorate([
     (0, swagger_1.ApiQuery)({ name: 'keyword', required: false, type: String }),
     (0, swagger_1.ApiQuery)({ name: 'company', required: false, type: String }),
     (0, swagger_1.ApiQuery)({ name: 'limit', required: false, type: Number, example: 20 }),
+    (0, swagger_1.ApiQuery)({ name: 'page', required: false, type: Number, example: 1 }),
     (0, common_1.Get)('internships'),
     __param(0, (0, common_1.Query)('keyword')),
     __param(1, (0, common_1.Query)('company')),
     __param(2, (0, common_1.Query)('limit')),
+    __param(3, (0, common_1.Query)('page')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, String, String]),
+    __metadata("design:paramtypes", [String, String, String, String]),
     __metadata("design:returntype", Promise)
 ], ScraperController.prototype, "getInternships", null);
 __decorate([
     (0, swagger_1.ApiOperation)({
         summary: 'Ambil list perusahaan dari API Kemnaker',
     }),
+    (0, swagger_1.ApiQuery)({ name: 'keyword', required: false, type: String }),
     (0, swagger_1.ApiQuery)({ name: 'order_direction', required: false, type: String }),
     (0, swagger_1.ApiQuery)({ name: 'page', required: false, type: String, example: '1' }),
     (0, swagger_1.ApiQuery)({ name: 'limit', required: false, type: String, example: '21' }),
     (0, swagger_1.ApiQuery)({ name: 'per_page', required: false, type: String, example: '21' }),
     (0, common_1.Get)('companies'),
-    __param(0, (0, common_1.Query)('order_direction')),
-    __param(1, (0, common_1.Query)('page')),
-    __param(2, (0, common_1.Query)('limit')),
-    __param(3, (0, common_1.Query)('per_page')),
+    __param(0, (0, common_1.Query)('keyword')),
+    __param(1, (0, common_1.Query)('order_direction')),
+    __param(2, (0, common_1.Query)('page')),
+    __param(3, (0, common_1.Query)('limit')),
+    __param(4, (0, common_1.Query)('per_page')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, String, String, String]),
+    __metadata("design:paramtypes", [String, String, String, String, String]),
     __metadata("design:returntype", Promise)
 ], ScraperController.prototype, "getCompanies", null);
 __decorate([
     (0, swagger_1.ApiOperation)({ summary: 'Ambil list provinsi dari API Kemnaker' }),
+    (0, swagger_1.ApiQuery)({ name: 'keyword', required: false, type: String }),
     (0, swagger_1.ApiQuery)({
         name: 'order_by',
         required: false,
@@ -99,17 +108,19 @@ __decorate([
     (0, swagger_1.ApiQuery)({ name: 'limit', required: false, type: String, example: 'all' }),
     (0, swagger_1.ApiQuery)({ name: 'per_page', required: false, type: String, example: 'all' }),
     (0, common_1.Get)('provinces'),
-    __param(0, (0, common_1.Query)('order_by')),
-    __param(1, (0, common_1.Query)('order_direction')),
-    __param(2, (0, common_1.Query)('page')),
-    __param(3, (0, common_1.Query)('limit')),
-    __param(4, (0, common_1.Query)('per_page')),
+    __param(0, (0, common_1.Query)('keyword')),
+    __param(1, (0, common_1.Query)('order_by')),
+    __param(2, (0, common_1.Query)('order_direction')),
+    __param(3, (0, common_1.Query)('page')),
+    __param(4, (0, common_1.Query)('limit')),
+    __param(5, (0, common_1.Query)('per_page')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, String, String, String, String]),
+    __metadata("design:paramtypes", [String, String, String, String, String, String]),
     __metadata("design:returntype", Promise)
 ], ScraperController.prototype, "getProvinces", null);
 __decorate([
     (0, swagger_1.ApiOperation)({ summary: 'Ambil list kota/kabupaten dari API Kemnaker' }),
+    (0, swagger_1.ApiQuery)({ name: 'keyword', required: false, type: String }),
     (0, swagger_1.ApiQuery)({
         name: 'order_by',
         required: false,
@@ -121,13 +132,14 @@ __decorate([
     (0, swagger_1.ApiQuery)({ name: 'limit', required: false, type: String, example: 'all' }),
     (0, swagger_1.ApiQuery)({ name: 'per_page', required: false, type: String, example: 'all' }),
     (0, common_1.Get)('cities'),
-    __param(0, (0, common_1.Query)('order_by')),
-    __param(1, (0, common_1.Query)('order_direction')),
-    __param(2, (0, common_1.Query)('page')),
-    __param(3, (0, common_1.Query)('limit')),
-    __param(4, (0, common_1.Query)('per_page')),
+    __param(0, (0, common_1.Query)('keyword')),
+    __param(1, (0, common_1.Query)('order_by')),
+    __param(2, (0, common_1.Query)('order_direction')),
+    __param(3, (0, common_1.Query)('page')),
+    __param(4, (0, common_1.Query)('limit')),
+    __param(5, (0, common_1.Query)('per_page')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, String, String, String, String]),
+    __metadata("design:paramtypes", [String, String, String, String, String, String]),
     __metadata("design:returntype", Promise)
 ], ScraperController.prototype, "getCities", null);
 exports.ScraperController = ScraperController = __decorate([

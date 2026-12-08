@@ -2,6 +2,14 @@
 
 API NestJS untuk scraping lowongan magang, list perusahaan, dan tracking filter lowongan berdasarkan email.
 
+## Sumber data dan tujuan
+
+Proyek ini dibuat untuk membantu pengguna mencari dan memantau informasi magang melalui API. Secara bawaan, data lowongan, perusahaan, dan wilayah diambil secara otomatis dari [MagangHub Kemnaker](https://maganghub.kemnaker.go.id) dan API Kemnaker (`https://api.kemnaker.go.id/maganghub`). Sumber dapat berubah melalui konfigurasi server.
+
+**Proyek ini independen**: bukan layanan resmi Kemnaker dan tidak menyatakan adanya afiliasi atau dukungan dari Kemnaker. Hak atas data, konten, dan merek tetap milik pemiliknya. Informasi dapat berubah atau tidak lengkap; periksa detail dan lakukan pendaftaran melalui situs sumber.
+
+Pengelola dan pengguna bertanggung jawab memeriksa dan mematuhi ketentuan penggunaan situs sumber, aturan akses otomatis, hak pihak ketiga, serta peraturan yang berlaku, dan memperoleh izin jika diperlukan. Pencantuman sumber dan penjelasan ini tidak dengan sendirinya memberikan izin scraping atau menjamin kepatuhan hukum.
+
 ## Lisensi dan atribusi wajib
 
 Proyek ini menggunakan lisensi proprietari yang ketat; baca [LICENSE](LICENSE).
@@ -37,12 +45,13 @@ Health check (HTML page): `http://localhost:3000/health`
 
 Set optional environment variable:
 
-- `MAGANG_HUB_BASE_URL` (default: `https://maganghub.com`)
+- `MAGANG_HUB_BASE_URL` (default: `https://maganghub.kemnaker.go.id`)
+- `KEMNAKER_API_BASE_URL` (default: `https://api.kemnaker.go.id/maganghub`)
 
 Contoh:
 
 ```bash
-MAGANG_HUB_BASE_URL=https://maganghub.com npm run start:dev
+MAGANG_HUB_BASE_URL=https://maganghub.kemnaker.go.id npm run start:dev
 ```
 
 ## API Docs

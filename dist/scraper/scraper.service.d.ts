@@ -46,6 +46,7 @@ export interface CompanyApiItem {
     kode_wlkp: string | null;
     nib: string | null;
     npwp: string | null;
+    total_active_vacancies?: number | null;
     ref_jumlah_pegawai: {
         id_jumlah_pegawai: string;
         jumlah_pegawai: string | null;
@@ -73,6 +74,7 @@ export declare class ScraperService {
         limit?: string;
         per_page?: string;
         order_direction?: string;
+        keyword?: string;
     }): Promise<CompanyApiResult>;
     scrapeProvinces(query: {
         page?: string;
@@ -80,6 +82,7 @@ export declare class ScraperService {
         per_page?: string;
         order_by?: string;
         order_direction?: string;
+        keyword?: string;
     }): Promise<RegionApiResult<ProvinceApiItem>>;
     scrapeCities(query: {
         page?: string;
@@ -87,22 +90,28 @@ export declare class ScraperService {
         per_page?: string;
         order_by?: string;
         order_direction?: string;
+        keyword?: string;
     }): Promise<RegionApiResult<CityApiItem>>;
+    private fetchVacanciesFromV2Api;
+    private fetchVacanciesFromRsc;
+    private fetchRscDataArray;
+    private extractPropPayloadFromRsc;
+    private decodeNextFlightFromHtml;
+    private extractJsonObject;
+    private buildPenyelenggaraUrl;
+    private fetchAllPaginated;
     private fetchKemnakerList;
     private extractListFromPayload;
     private toProvinceItem;
     private toCityItem;
     private toCompanyItem;
-    private tryFetchJsonFeed;
     private parseJsonPayload;
     private toInternshipFromUnknown;
-    private scrapeFromHtmlCandidates;
-    private parseHtml;
-    private parseLdJson;
+    private buildVacancyDetailUrl;
     private filterInternships;
     private uniqueByUrl;
     private normalizeLimit;
-    private stripTags;
+    private normalizePage;
     private cleanText;
     private tryParseJson;
     private asString;

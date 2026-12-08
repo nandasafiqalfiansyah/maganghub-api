@@ -1,15 +1,20 @@
 export interface InternshipItem {
+    id?: string;
     title: string;
     company: string;
     location?: string;
     type?: string;
     url: string;
     postedAt?: string;
+    quantityNeeded?: number;
+    totalApplications?: number;
+    studyProgram?: string;
 }
 export interface InternshipQuery {
     keyword?: string;
     company?: string;
     limit?: number;
+    page?: number;
 }
 export interface ScrapeInternshipsResult {
     sourceUrl: string;
