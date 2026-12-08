@@ -17,7 +17,7 @@ stores, analyzes, or builds a product, service, dataset, publication, or model
 using output from the API **must** clearly and prominently state the following
 attribution wherever the output is made available:
 
-> Source data: Magang Hub Scraper API — https://github.com/nandasafiqalfiansyah/maganghub-api
+> Source data: Magang Hub Scraper API —  https://maganghub.ndav.my.id
 
 The attribution must be visible to the end user, placed near the relevant data
 or in an equally prominent credits/source section, and included in API
