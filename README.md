@@ -9,7 +9,7 @@ Setiap pihak yang memakai output API ini—termasuk untuk website, aplikasi,
 dataset, laporan, ekspor, maupun produk turunan—**wajib** mencantumkan sumber
 data berikut secara jelas dan mudah dilihat oleh pengguna akhir:
 
-> Source data: Magang Hub Scraper API — https://github.com/nandasafiqalfiansyah/maganghub-api
+> Source data: Magang Hub Scraper API — https://maganghub.ndav.my.id
 
 Untuk media yang mendukung tautan, URL tersebut wajib berupa tautan aktif.
 Menghapus, menyembunyikan, atau mengganti atribusi ini merupakan pelanggaran
